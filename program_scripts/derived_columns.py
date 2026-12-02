@@ -89,6 +89,10 @@ def diagnosis_vs_inclusion(qdat, hvdat, dia_cols, timing, years, col):
     # Get diagnoses from matching visits
     result = hvdat.loc[mask, ["StudieID"] + dia_cols].copy()                    # pd frame with dias for visits within the timing condition
                                                                                 # rows where mask is False are excluded from result
+    if result.empty:                                                            # in case no visits left after filter
+        qdat[col] = ""
+        return qdat
+    
     # Combine diagnosis fields into one column
     result[col] = (
         result[dia_cols]
