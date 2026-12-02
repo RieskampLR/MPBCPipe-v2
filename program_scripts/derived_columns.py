@@ -25,6 +25,53 @@ def all_diagnoses(hvdat, dia_cols):
 
 
 
+def conversions(qdat, hvdat, cat, cond):
+    requested = set(cat.get("qdat", [])) | set(cond.get("qdat", {}))
+    conditions = pd.DataFrame({"StudieID": qdat["StudieID"]})
+    # G20 in qdat True False assignments:
+    conditions["G20_qdat"] = qdat["PHENO"] == 1
+    # G20 in hvdat True False assignments:
+    G20_hvdat = hvdat.groupby("StudieID")["all_diagnoses"].agg(lambda x: x.explode().str.contains("G20", na=False).any())   
+    conditions["G20_hvdat"] = conditions["StudieID"].map(G20_hvdat).fillna(False).astype(bool)  
+    # E11 in qdat True False assignments:
+    conditions["E11_qdat"] = qdat["Diabetes"] == 1
+    # E11 in hvdat True False assignments:
+    E11_hvdat = hvdat.groupby("StudieID")["all_diagnoses"].agg(lambda x: x.explode().str.contains("E11", na=False).any())   
+    conditions["E11_hvdat"] = conditions["StudieID"].map(E11_hvdat).fillna(False).astype(bool)   
+    
+    if "G20_Discrepancy" in requested:
+        conv_cond = (conditions["G20_qdat"] == False) & (conditions["G20_hvdat"] == True) | (conditions["G20_qdat"] == True) & (conditions["G20_hvdat"] == False)
+        # Add to conditions df
+        conditions["G20_Discrepancy"] = conv_cond.astype(int)
+        # Add to qdat data table
+        qdat = qdat.merge(conditions[["StudieID", "G20_Discrepancy"]], on="StudieID", how="left")        
+    if "G20_hvdatOnly" in requested:
+        conv_cond = (conditions["G20_qdat"] == False) & (conditions["G20_hvdat"] == True)
+        conditions["G20_hvdatOnly"] = conv_cond.astype(int)
+        qdat = qdat.merge(conditions[["StudieID", "G20_hvdatOnly"]], on="StudieID", how="left")        
+    if "G20_qdatOnly" in requested:
+        conv_cond = (conditions["G20_qdat"] == True) & (conditions["G20_hvdat"] == False)
+        conditions["G20_qdatOnly"] = conv_cond.astype(int)
+        qdat = qdat.merge(conditions[["StudieID", "G20_qdatOnly"]], on="StudieID", how="left")
+          
+    if "E11_Discrepancy" in requested:
+        conv_cond = (conditions["E11_qdat"] == False) & (conditions["E11_hvdat"] == True) | (conditions["E11_qdat"] == True) & (conditions["E11_hvdat"] == False)
+        conditions["E11_Discrepancy"] = conv_cond.astype(int)
+        qdat = qdat.merge(conditions[["StudieID", "E11_Discrepancy"]], on="StudieID", how="left")    
+    if "E11_hvdatOnly" in requested:
+        conv_cond = (conditions["E11_qdat"] == False) & (conditions["E11_hvdat"] == True)
+        conditions["E11_hvdatOnly"] = conv_cond.astype(int)
+        qdat = qdat.merge(conditions[["StudieID", "E11_hvdatOnly"]], on="StudieID", how="left")
+    if "E11_qdatOnly" in requested:
+        conv_cond = (conditions["E11_qdat"] == True) & (conditions["E11_hvdat"] == False)
+        conditions["E11_qdatOnly"] = conv_cond.astype(int)
+        qdat = qdat.merge(conditions[["StudieID", "E11_qdatOnly"]], on="StudieID", how="left")
+        
+    return qdat
+
+
+
+
 def diagnosis_vs_inclusion(qdat, hvdat, dia_cols, timing, years, col):
     # Assign patient's inclusion year and match visits
     year = qdat.set_index("StudieID")["Inclusion_Year"].astype("Int64")         # assigns inclusion year to StudieID
@@ -69,28 +116,41 @@ def diagnosis_vs_inclusion(qdat, hvdat, dia_cols, timing, years, col):
 
 
 
+#---------------------------------------------------------------------------------
+
+# more derived ones so one can filter by them, e.g.:
+    # age at 1. diagnosis for G20 & E11
+    # times diagnosis was received (again move from dia table?)
+    # ...
+
+
+#---------------------------------------------------------------------------------
+
+
+
 def generate_derived_columns(qdat, hvdat, cat, cond, dia_cols):                 # func with calling framework for column generations
-    # Columns user-requested for output or filtering
-    qdat_cols = set(cat.get("qdat", [])) | set(cond.get("qdat", {}))            # generates a set across cat & cond
-    hvdat_cols = set(cat.get("hvdat", [])) | set(cond.get("hvdat", {}))
-
-    # All diagnoses per visit
-    if "all_diagnoses" in hvdat_cols:
+    if hvdat is not None:
+        # Columns user-requested for output or filtering
+        qdat_cols = set(cat.get("qdat", [])) | set(cond.get("qdat", {}))            # generates a set across cat & cond
+    
+        # All diagnoses per visit
         hvdat = all_diagnoses(hvdat, dia_cols)
-        
-    # Diagnoses relative to inclusion
-    for col in sorted(qdat_cols):
-        match = re.fullmatch(r"Diagnoses_(after|at|till)_incl_(\d+)y", col)     # searching for presence of vs incl time cols
-
-        if match:
-            # extract timing and years
-            timing = match.group(1)                                             # assigning after/at/till & years to variables
-            years = int(match.group(2))
-
-            qdat = diagnosis_vs_inclusion(
-                qdat, hvdat, dia_cols, timing, years, col
-            )
-
+            
+        # Conversions
+        qdat = conversions(qdat, hvdat, cat, cond)
+            
+        # Diagnoses relative to inclusion
+        for col in sorted(qdat_cols):
+            match = re.fullmatch(r"Diagnoses_(after|at|till)_incl_(\d+)y", col)     # searching for presence of vs incl time cols
+    
+            if match:
+                # extract timing and years
+                timing = match.group(1)                                             # assigning after/at/till & years to variables
+                years = int(match.group(2))
+    
+                qdat = diagnosis_vs_inclusion(
+                    qdat, hvdat, dia_cols, timing, years, col
+                )
 
     return qdat, hvdat
 

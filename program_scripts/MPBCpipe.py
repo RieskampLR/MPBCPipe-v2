@@ -30,6 +30,10 @@ from input_setup import parse_arguments, setup_flags
 from data_loader import load_data
 from conflict_catcher import check_conflicts
 from derived_columns.py import generate_derived_columns
+from id_filter import id_filter
+from main_table import generate_main_table
+from diagnoses_table import generate_diagnoses_table
+from pharma_table import generate_pharma_table
 
 
 # 1. Setup
@@ -60,21 +64,54 @@ qdat, hvdat = generate_derived_columns(qdat, hvdat, cat, cond, dia_cols)        
 # 5. Filtering
 ## Find IDs matching all conditions, including derived-column filters
 
-# ----------------------------------------------------------------------------------
+passed_ids = id_filter(qdat, pdat, hvdat, cond)
+
+if not passed_ids:
+    print("There are no patients meeting all your conditions.")
+    exit()
+
 
 # 6. Table generators
 ## Main
+main_table = generate_main_table(qdat, pdat, hvdat, cat, passed_ids, sortby)
 
 ## Diagnosis
+if args.diagnosis is not None:
+    diagnoses_table = generate_diagnoses_table(
+        qdat, hvdat, dia_cols, args.diagnosis, passed_ids
+        )
 
 ## Pharma
-
+if args.pharma is not None or args.pharmafiltered is not None:
+    pharma_table = generate_pharma_table(
+        qdat, pdat, passed_ids, cond,
+        filtered=args.pharmafiltered is not None, # turns in True / False
+        incl_filter=pt_time_filter
+        )
 
 
 # 7. Export
 # Save generated tables
 
+prefix = f"{args.output}_" if args.output else ""
 
+# Main table
+main_table.to_csv(f"{prefix}filtered_table.tsv", sep="\t", index=False, na_rep="NA")
+main_table.to_excel(f"{prefix}filtered_table.xlsx", index=False, na_rep="NA")
+
+# IDs list
+main_table[["StudieID"]].to_csv(f"{prefix}ids_list.tsv", index=False, header=False)
+main_table[["StudieID"]].to_excel(f"{prefix}ids_list.xlsx", index=False, header=False)
+
+# Diagnoses table
+if args.diagnosis is not None:
+    diagnoses_table.to_csv(f"{prefix}diagnosis_summary_table.tsv", sep="\t", index=False, na_rep="NA")
+    diagnoses_table.to_excel(f"{prefix}diagnosis_summary_table.xlsx", index=False, na_rep="NA")
+
+# Pharma table
+if args.pharma is not None or args.pharmafiltered is not None:
+    pharma_table.to_csv(f"{prefix}pharma_summary_table.tsv", sep="\t", index=False, na_rep="NA")
+    pharma_table.to_excel(f"{prefix}pharma_summary_table.xlsx", index=False, na_rep="NA")
 
 
 
