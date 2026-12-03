@@ -62,7 +62,22 @@ def generate_diagnoses_table(qdat, hvdat, dia_cols, qdat_cols, passed_ids):
     # Phenoconv cols
     # Pheno_G20 (from qdat)
     diagnosis_summary = diagnosis_summary.merge(qdat[["StudieID", "PHENO"]], on='StudieID', how='left').rename(columns={'PHENO': 'Pheno_G20'})
-
+    
+    # Adding conversion cols to diagnoses table
+    conv_cols = [
+        col for col in (
+            "G20_Discrepancy", "G20_hvdatOnly", "G20_qdatOnly",
+            "E11_Discrepancy", "E11_hvdatOnly", "E11_qdatOnly"
+            ) if col in qdat.columns
+        ]
+    if conv_cols:
+        diagnosis_summary = diagnosis_summary.merge(
+            qdat[["StudieID"] + conv_cols],
+            on="StudieID", 
+            how="left"
+        )
+    
+    # Adding user requested cols from qdat
     if qdat_cols:
         diagnosis_summary = diagnosis_summary.merge(
             qdat[["StudieID"] + qdat_cols].rename(
@@ -71,7 +86,14 @@ def generate_diagnoses_table(qdat, hvdat, dia_cols, qdat_cols, passed_ids):
             on="StudieID",
             how="left"
             )
-        
+    
+    # Change column order
+    col_order = ["StudieID", "Inclusion_Year", "diagnosis", "Pheno_G20"]
+    col_order += [f"Pheno_{col}" for col in (qdat_cols or [])]
+    col_order += conv_cols
+    col_order += ["number_of_times_diagnosed", "span"]
+    col_order += list(date_cols)
+    diagnosis_summary = diagnosis_summary[col_order]
     
     return diagnosis_summary.astype(object).fillna("")
 

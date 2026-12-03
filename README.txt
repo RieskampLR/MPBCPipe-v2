@@ -143,7 +143,7 @@ Adds a prefix to all output files.
 Example: -o Parkinsons_subset
 Produces files such as:
 Parkinsons_subset_filtered_table.tsv
-Parkinsons_subset_ids_list.csv
+Parkinsons_subset_ids_list.tsv
 
 ## -s
 
@@ -408,15 +408,24 @@ Diagnoses_after_incl_Ny		Diagnoses recorded after inclusion year+N						 qdat
 
 For the latter three, replace N with a non-negative integer, for example: Diagnoses_at_incl_1y
 qdat inclusion years vary by individual. The program automatically adjusts for this for each individual.
-The diagnoses listed are based on hdat and vdat, rather than questionnaire answers.
+The diagnoses listed are based on hdat and vdat, not questionnaire answers.
 
 ## G20 and E11 discrepancies
 G20_Discrepancy / E11_Discrepancy		Questionnaire and registry data disagree	qdat
 G20_hvdatOnly 	/ E11_hvdatOnly			Diagnosis in hvdat but not in qdat			qdat
 G20_qdatOnly 	/ E11_qdatOnly			Diagnosis in qdat but not in hvdat			qdat
 
+The program can compare G20 (Parkinsons) and E11 (Diabetes) diagnoses for an individual in qdat to the doctoral diagnoses in hvdat.
 In qdat, G20 is represented by "PHENO", E11 by "Diabetes".
 In the output table 1 represents discrepancy, 0 no discrepancy.
+
+Deviations can occur for several reasons including:
+- An individuals self-perception varies from doctorally "approved" diagnoses
+- An individual is aware of a condition but has not been to a medical professional to receive an official diagnosis
+- A diagnosis can be present before inclusion in the questionnaire (hence appearing among the hvdat diagnoses) but is no longer present at the time of inclusion (hence not stated by the individual as such)
+- A diagnosis is only given after inclusion in qdat. The individual might have only noticed or developed the condition at a later state.
+- An individual has received the diagnosis doctorally but not within the time span covered by the hvdat data set.
+
 Example for filtering for G20_Discrepancy in the conditions JSON file:
 {
   "qdat": {
@@ -440,11 +449,10 @@ The optionally generated pharmacy summary table:
 
 ## Filtering medications displayed
 
-The user can request the table to list all or list only the medications that the cohort was filtered by via the JSON file subnamn conditions.
-This is done by adjustment of the command line flag:
-
--pt for a table displaying all medications the filtered individuals collected at the pharmacy
--ptf for a filtered table displaying only the medications the individuals were filtered by
+The user can request the table to list all or list only the medications that the cohort was filtered by using subnamn and/or ATC.
+-pt 	table displays all medications the filtered individuals collected at the pharmacy
+-ptf 	table displays only the medications matching the requested subnamn and/or ATC conditions
+If both conditions (subnamn & ATC) are specified, a medication is displayed if either or both match.
 
 E.g., if the data was filtered for only individuals that received Levodopa and/or Metformin,
 the -pt flag generates a table showing all medications these individuals received,
@@ -453,37 +461,13 @@ the -ptf flag generates a table with only the Levodopa and Metformin rows for th
 ## Filtering relative to inclusion year in qdat
 
 The pharmacy table can also be filtered to include only medications collected before, around, or after the year an individual was included in qdat.
-
 Modes:
+- all (default)		All available pharmacy data is included
+- upto				Only includes medication collections occurring up to inclusion +1 year
+- at				Only includes medication collections occurring at inclusion +-1 year
+- after				Only includes medication collections occurring after the inclusion year
 
-- all (default)
-- upto mode
-- at mode
-- after mode
-
-All (default)
-All available pharmacy data is included
-
-Upto mode
-Only includes medication collections occurring up to inclusion +1 year
-Use:
--pt upto
-or
--ptf upto
-
-At mode
-Only includes medication collections occurring at inclusion +-1 year
-Use:
--pt at
-or
--ptf at
-
-After mode
-Only includes medication collections occurring after the inclusion year
-Use:
--pt after
-or
--ptf after
+Example: -ptf upto
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -503,63 +487,19 @@ Example:
 -dt Depression Asthma
 Will include the Depression and the Asthma columns from qdat in the final diagnosis summary table.
 
-## Conversion analysis
-
-The program can compare G20 (Parkinsons) and E11 (Diabetes) diagnoses for an individual in qdat to the doctoral diagnoses in hvdat.
-For conversion analysis of E11, Diabetes has to be listed among the additional qdat columns (see paragraph above).
-Deviations can occur for several reasons including:
-- An individuals self-perception varies from doctorally "approved" diagnoses
-- An individual is aware of a condition but has not been to a medical professional to receive an official diagnosis
-- A diagnosis can be present before inclusion in the questionnaire (hence appearing among the hvdat diagnoses) but is no longer present at the time of inclusion (hence not stated by the individual as such)
-- A diagnosis is only given after inclusion in qdat. The individual might have only noticed or developed the condition at a later state.
-- An individual has received the diagnosis doctorally but not within the time span covered by the hvdat data set.
-
-### Conversion analysis modes
-
-- two-way mode (default)
-- one-way mode
-- reverse one-way mode
-
-Two-Way (default)
-A conversion is flagged if qdat diagnosis and hvdat diagnosis do not match.
-This includes:
-Diagnosis stated in qdat but absent in hvdat
-Diagnosis absent in qdat but present in hvdat
-
-One-Way
-Only detects cases where:
-hvdat diagnosis exists
-qdat diagnosis does NOT exist
-Useful for identifying likely post-inclusion diagnosis development.
-Use:
--dt oneway_G20
-or
--dt oneway_E11
-
-Reverse one-Way
-Only detects cases where:
-qdat diagnosis exists
-hvdat diagnosis does NOT exist
-Useful for identifying self-reported diagnoses lacking registry confirmation.
-Use:
--dt onewayother_G20
-or
--dt onewayother_E11
-
-Note: The conversion modes for G20 and E11 can be applied in parallel and do not have to match. The order of -dt arguments does not matter.
-Example:
--dt Diabetes oneway_E11 onewayother_G20
-
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 
 # Error handling
 
 The script checks for:
 
-Missing required datasets
-Invalid optional flag combinations
-Conditions/categories referencing unavailable datasets
-Empty filtered results (no individuals meet the user-defined requirements)
+- Empty results (no individuals meeting the user-defined filtering conditions)
+- Missing required datasets
+- Conditions or categories referencing unavailable datasets
+- Simultaneous use of -pt and -ptf
+- Use of -ptf without a subnamn or ATC condition
+- No pharmacy entries remaining after patient selection and time filtering
+The program prints user-friendly error messages with explanations and/or instructions for how to meet the requirements.
 
 Examples:
 
@@ -571,8 +511,8 @@ Using both -pt and -ptf
 
 # Important notes
 
-If a dataset is not provided, corresponding entries must be removed from the categories and conditions JSON files.
-
-hdat and vdat are automatically merged internally into hvdat.
+- Always include qdat, pdat and hvdat in both JSON files. Keep unused sections empty ([] for categories JSON, {} for conditions JSON).
+- Column names must match the input or generated column names exactly, including capitalisation.
+- hdat and vdat are automatically merged into hvdat.
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------
