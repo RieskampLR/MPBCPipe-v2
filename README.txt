@@ -80,25 +80,25 @@ pip install pandas numpy openpyxl
 
 ## Basic command
 
-python MPBCpipe.py -q qdat.tsv -cat categories.json -cond conditions.json
+python MPBCpipe.py -q qdat.csv -cat categories.json -cond conditions.json
 
 ## Full example
 
 python MPBCpipe.py \
--q qdat.tsv \
--p pdat.tsv \
--hd hdat.tsv \
--v vdat.tsv \
+-q qdat.csv \
+-p pdat.txt \
+-hd hdat.txt \
+-v vdat.txt \
 -cat categories.json \
 -cond conditions.json
 
 ## Example with optional flags and example flag arguments
 
 python MPBCpipe.py \
--q qdat.tsv \
--p pdat.tsv \
--hd hdat.tsv \
--v vdat.tsv \
+-q qdat.csv \
+-p pdat.txt \
+-hd hdat.txt \
+-v vdat.txt \
 -cat categories.json \
 -cond conditions.json \
 -o PD_patients \
@@ -365,7 +365,7 @@ Filters for all individuals that have G20 AND have any diagnosis starting with E
 #### Special Conditions:
 
 any
-Include patients with at least one recorded entry of any kind.
+Include patients with at least one recorded entry.
 Example:
 {
   "produkt": {
@@ -417,7 +417,7 @@ G20_qdatOnly 	/ E11_qdatOnly			Diagnosis in qdat but not in hvdat			qdat
 
 The program can compare G20 (Parkinsons) and E11 (Diabetes) diagnoses for an individual in qdat to the doctoral diagnoses in hvdat.
 In qdat, G20 is represented by "PHENO", E11 by "Diabetes".
-In the output table 1 represents discrepancy, 0 no discrepancy.
+In the output table 1 indicates that the named condition is met, 0 that it is not.
 
 Deviations can occur for several reasons including:
 - An individuals self-perception varies from doctorally "approved" diagnoses
@@ -482,6 +482,7 @@ The optionally generated diagnosis summary table:
 ## Additionally displayed qdat columns
 
 The user can display specific additional diagnoses columns from qdat by adding the column header after the -dt flag in the command line.
+Pheno_G20 is always included. When generated, G20 and E11 discrepancy columns are included automatically.
 
 Example:
 -dt Depression Asthma

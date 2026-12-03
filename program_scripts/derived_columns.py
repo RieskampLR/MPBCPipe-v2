@@ -71,7 +71,6 @@ def conversions(qdat, hvdat, cat, cond):
 
 
 
-
 def diagnosis_vs_inclusion(qdat, hvdat, dia_cols, timing, years, col):
     # Assign patient's inclusion year and match visits
     year = qdat.set_index("StudieID")["Inclusion_Year"].astype("Int64")         # assigns inclusion year to StudieID
@@ -102,7 +101,6 @@ def diagnosis_vs_inclusion(qdat, hvdat, dia_cols, timing, years, col):
         .str.replace(r"(,+)", ",", regex=True)
         .str.strip(",")
     )
-
     result = result[["StudieID", col]]
 
     # Combine visits into one row per patient
@@ -117,18 +115,6 @@ def diagnosis_vs_inclusion(qdat, hvdat, dia_cols, timing, years, col):
     qdat = qdat.merge(result, on="StudieID", how="left")
 
     return qdat
-
-
-
-#---------------------------------------------------------------------------------
-
-# more derived ones so one can filter by them, e.g.:
-    # age at 1. diagnosis for G20 & E11
-    # times diagnosis was received (again move from dia table?)
-    # ...
-
-
-#---------------------------------------------------------------------------------
 
 
 
