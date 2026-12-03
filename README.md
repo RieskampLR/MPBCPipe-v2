@@ -166,18 +166,15 @@ Example: ``` -pt after    ```
 
 Same as -pt, but restricts the displayed output to pharmacy entries matching the requested subnamn and/or ATC conditions.  
 Example: ``` -ptf after ```  
-Important: At least one subnamn or ATC condition must be specified in the conditions JSON file.
+Important: At least one subnamn or ATC condition must be specified in the conditions JSON file.  
 Important: ```-pt``` and ```-ptf``` cannot be used simultaneously.
 
 ## -dt
 
 Generates a diagnosis summary table (described in further detail under Diagnosis summary table below).  
-Optional arguments can specify:
-- qdat diagnosis columns to be included
-- diagnosis conversion analysis modes  
+Optional arguments can specify qdat diagnosis columns to be included.
 Example: ```-dt Diabetes    ```  
-Example with conversion mode: ``` -dt oneway_G20    ```  
-Example with multiple arguments: ``` -dt Diabetes Depression oneway_G20    ```  
+Example with multiple arguments: ``` -dt Diabetes Depression    ```  
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 

@@ -174,12 +174,9 @@ Important: -pt and -ptf cannot be used simultaneously.
 ## -dt
 
 Generates a diagnosis summary table (described in further detail under Diagnosis summary table below).
-Optional arguments can specify:
-qdat diagnosis columns to be included
-diagnosis conversion analysis modes
+Optional arguments can specify qdat diagnosis columns to be included.
 Example: -dt Diabetes
-Example with conversion mode: -dt oneway_G20
-Example with multiple arguments: -dt Diabetes Depression oneway_G20
+Example with multiple arguments: -dt Diabetes Depression
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 
