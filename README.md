@@ -2,14 +2,9 @@
 
 Version: 2.00  
 Date: 07.08.2026  
-Author: Lea Rachel Rieskamp  
-Supervision: Maria Swanberg, Translational Neurogenetics Lab, Lund University  
+Author: Lea Rachel Rieskamp, Translational Neurogenetics Lab, Lund University  
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------
-# Note
-
-This version is currently in development and not functional yet.
-For a functional MPBCpipe version please refer to v1: https://github.com/RieskampLR/MPBCPipe-v1
 
 # Table of contents
 
@@ -81,14 +76,7 @@ Install with:
 ```bash 
 pip install pandas numpy openpyxl
 ```
-------------------------------------------------------------------------------------------------------------------------------------------------------
 
-# Input pre-processing
-
-All input files must first be converted to tsv format using the provided csv_to_tsv conversion script before running the pipeline:  
-```bash
-python csv_to_tsv.py -q qdat -p pdat -hd hdat -v vdat
-```
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 
 # Usage
@@ -119,7 +107,7 @@ python MPBCpipe.py \
 -o PD_patients \
 -s Age_Diagnosis StudieID \
 -pt after \
--dt Diabetes oneway_G20
+-dt Diabetes
 ```
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -176,8 +164,9 @@ Example: ``` -pt after    ```
 
 ## -ptf
 
-Same as -pt, but restricts the displayed output to pharmacy entries matching the requested subnamn conditions.  
+Same as -pt, but restricts the displayed output to pharmacy entries matching the requested subnamn and/or ATC conditions.  
 Example: ``` -ptf after ```  
+Important: At least one subnamn or ATC condition must be specified in the conditions JSON file.
 Important: ```-pt``` and ```-ptf``` cannot be used simultaneously.
 
 ## -dt

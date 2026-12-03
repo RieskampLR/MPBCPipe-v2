@@ -29,7 +29,7 @@ Author: Lea Rachel Rieskamp
 from input_setup import parse_arguments, setup_flags
 from data_loader import load_data
 from conflict_catcher import check_conflicts
-from derived_columns.py import generate_derived_columns
+from derived_columns import generate_derived_columns
 from id_filter import id_filter
 from main_table import generate_main_table
 from diagnoses_table import generate_diagnoses_table
