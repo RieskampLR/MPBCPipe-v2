@@ -11,19 +11,18 @@ Author: Lea Rachel Rieskamp, Translational Neurogenetics Lab, Lund University
 1. [Overview](#overview)
 2. [Supported input datasets](#supported-input-datasets)
 3. [Requirements](#requirements)
-4. [Input pre-processing](#input-pre-processing)
-5. [Usage](#usage)
-6. [Command line arguments](#command-line-arguments)
-7. [Flag details & examples](#flag-details--examples)
-8. [Output files](#output-files)
-9. [JSON configuration files](#json-configuration-files)
-10. [Categories JSON file](#categories-json-file)
-11. [Conditions JSON file](#conditions-json-file)
-12. [Additionally generated columns](#additionally-generated-columns)
-13. [Pharmacy summary table](#pharmacy-summary-table)
-14. [Diagnosis summary table](#diagnosis-summary-table)
-15. [Error handling](#error-handling)
-16. [Important notes](#important-notes)
+4. [Usage](#usage)
+5. [Command line arguments](#command-line-arguments)
+6. [Flag details & examples](#flag-details--examples)
+7. [Output files](#output-files)
+8. [JSON configuration files](#json-configuration-files)
+9. [Categories JSON file](#categories-json-file)
+10. [Conditions JSON file](#conditions-json-file)
+11. [Additionally generated columns](#additionally-generated-columns)
+12. [Pharmacy summary table](#pharmacy-summary-table)
+13. [Diagnosis summary table](#diagnosis-summary-table)
+14. [Error handling](#error-handling)
+15. [Important notes](#important-notes)
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -154,7 +153,7 @@ Important: Sort columns must also be included in the categories JSON file.
 
 ## -pt
 
-Generates a pharmacy summary table (described in further detail under Pharma summary table below).  
+Generates a pharmacy summary table (described in further detail under [Pharmacy summary table](#pharmacy-summary-table)).  
 Optional arguments:  
 ``` upto ```  
 ``` at ```  
@@ -171,7 +170,7 @@ Important: ```-pt``` and ```-ptf``` cannot be used simultaneously.
 
 ## -dt
 
-Generates a diagnosis summary table (described in further detail under Diagnosis summary table below).  
+Generates a diagnosis summary table (described in further detail under [Diagnosis summary table](#diagnosis-summary-table)).  
 Optional arguments can specify qdat diagnosis columns to be included.  
 Example: ```-dt Diabetes    ```  
 Example with multiple arguments: ``` -dt Diabetes Depression    ```  
@@ -406,26 +405,32 @@ Example:
 
 The pipeline can generate additional derived columns when diagnosis data (hdat and/or vdat) is provided.  
 The columns can be requested by simply including them in the categories or conditions JSON file.  
+Presented below: Columns, their content, and under which key to include in the JSON file.
 
-Columns, their content, and under which key to include in the JSON file:
+
+
+```all_diagnoses```										All diagnoses an individual received combined into one column; hvdat  
+```Doctoral_diagnoses_at_inclusion_+-1year```				Diagnoses at inclusion year in qdat +-1 year; qdat  
+```Doctoral_diagnoses_recorded_till_inclusion_+1year```	Diagnoses recorded up to inclusion in qdat +1 year; qdat  
+```Doctoral_diagnoses_received_after_inclusion_year```	Diagnoses received after inclusion in qdat; qdat
 
 ## Diagnosis related
-```all_diagnoses```				All diagnoses an individual received combined into one column;	 hvdat
-```Diagnoses_at_incl_Ny```		Diagnoses within N years before or after the inclusion year;		 qdat
-```Diagnoses_till_incl_Ny```		Diagnoses recorded up to inclusion year+N inclusive;				 qdat
-```Diagnoses_after_incl_Ny```		Diagnoses recorded after inclusion year+N;						 qdat
+```all_diagnoses```					All diagnoses an individual received combined into one column; hvdat  
+```Diagnoses_at_incl_Ny```			Diagnoses within N years before or after the inclusion year; qdat  
+```Diagnoses_till_incl_Ny```		Diagnoses recorded up to inclusion year+N inclusive; qdat  
+```Diagnoses_after_incl_Ny```		Diagnoses recorded after inclusion year+N; qdat
 
 For the latter three, replace N with a non-negative integer, for example: ```Diagnoses_at_incl_1y```  
 qdat inclusion years vary by individual. The program automatically adjusts for this for each individual.  
 The diagnoses listed are based on hdat and vdat, rather than questionnaire answers.
 
 ## G20 and E11 discrepancies
-```G20_Discrepancy``` / ```E11_Discrepancy```		Questionnaire and registry data disagree	qdat
-```G20_hvdatOnly``` 	/ ```E11_hvdatOnly```			Diagnosis in hvdat but not in qdat			qdat
+```G20_Discrepancy``` / ```E11_Discrepancy```		Questionnaire and registry data disagree	qdat  
+```G20_hvdatOnly``` 	/ ```E11_hvdatOnly```			Diagnosis in hvdat but not in qdat			qdat  
 ```G20_qdatOnly``` 	/ ```E11_qdatOnly```			Diagnosis in qdat but not in hvdat			qdat
 
-In qdat, G20 is represented by "PHENO", E11 by "Diabetes".
-In the output table 1 represents discrepancy, 0 no discrepancy.
+In qdat, G20 is represented by "PHENO", E11 by "Diabetes".  
+In the output table 1 represents discrepancy, 0 no discrepancy.  
 Example for filtering for G20_Discrepancy in the conditions JSON file:
 ```
 {

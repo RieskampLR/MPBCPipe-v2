@@ -11,19 +11,18 @@ Author: Lea Rachel Rieskamp, Translational Neurogenetics Lab, Lund University
 1.  Overview
 2.  Supported input datasets
 3.  Requirements
-4.  Input pre-processing
-5.  Usage
-6.  Command line arguments
-7.  Flag details & examples
-8.  Output files
-9.  JSON configuration files
-10. Categories JSON file
-11. Conditions JSON file
-12. Additionally generated columns
-13. Pharmacy summary table
-14. Diagnosis summary table
-15. Error handling
-16. Important notes
+4.  Usage
+5.  Command line arguments
+6.  Flag details & examples
+7.  Output files
+8.  JSON configuration files
+9. Categories JSON file
+10. Conditions JSON file
+11. Additionally generated columns
+12. Pharmacy summary table
+13. Diagnosis summary table
+14. Error handling
+15. Important notes
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -399,8 +398,7 @@ Example:
 
 The pipeline can generate additional derived columns when diagnosis data (hdat and/or vdat) is provided.
 The columns can be requested by simply including them in the categories or conditions JSON file.
-
-Columns, their content, and under which key to include in the JSON file:
+Presented below: Columns, their content, and under which key to include in the JSON file.
 
 ## Diagnosis related
 all_diagnoses				All diagnoses an individual received combined into one column	 hvdat
