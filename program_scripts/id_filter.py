@@ -47,6 +47,10 @@ def id_filter(qdat, pdat, hvdat, cond):
                     data = data[data[col] >= val["values"][1]]
                 elif val["values"][0] == "<=":
                     data = data[data[col] <= val["values"][1]]
+                elif val["values"][0] == ">":
+                    data = data[data[col] > val ["values"][1]]
+                elif val["values"][0] == "<":
+                    data = data[data[col] < val ["values"][1]]
                 else:
                     data = data[data[col].between(*val["values"])]
                     
@@ -63,10 +67,7 @@ def id_filter(qdat, pdat, hvdat, cond):
                     break
                 
                 if val["values"] == ["any"]:
-                    data = data[data[col].apply(any)] # For any diagnosis
-                    
-                elif val["values"] == ["none"]:
-                    data = data[~data[col].apply(any)] # For no diagnosis
+                    data = data[data[col].apply(any)] # For any entry/diagnosis
                     
                 elif "&" in val["values"]:
                     stripped_vals = [v for v in val["values"] if v not in ["&"] and not v.startswith("!")] # remove & and !-vals
