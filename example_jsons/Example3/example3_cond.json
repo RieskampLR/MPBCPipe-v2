@@ -1,7 +1,9 @@
 {
   "qdat": {
+  "G20_Discrepancy": {"type": "values", "values": [1]}
   },
   "pdat": {
   },
-  "hvdat": {}
+  "hvdat": {
+  }
 }

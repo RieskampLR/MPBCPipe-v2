@@ -40,6 +40,7 @@ Compares four diabetes cohort definitions based on
 - an E11 diagnosis in hvdat  
 - collection of diabetes medication in pdat  
 - or agreement across all three sources  
+
 It demonstrates how different phenotype definitions affect cohort size and composition.  
 The resulting cohorts were used for downstream polygenic risk score analyses.
 
@@ -48,4 +49,7 @@ The resulting cohorts were used for downstream polygenic risk score analyses.
 [example3_cat.json](Example3/example3_cat.json)  
 [example3_cond.json](Example3/example3_cond.json)
 
+
+Filters for individuals whose questionnaire-reported Parkinson’s disease status differs from their G20 diagnosis records in hvdat.  
+The output shows discrepancies in either direction and in G20_hvdatOnly direction (patients with G20 in hvdat were classified as controls in qdat).
 

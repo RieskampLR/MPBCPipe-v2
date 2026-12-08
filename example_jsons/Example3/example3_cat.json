@@ -2,7 +2,11 @@
   "qdat":
   ["StudieID",
   "Age_Inclusion",
-  "Doctoral_diagnoses_recorded_till_inclusion_+1year"],
+  "Diagnoses_till_incl_1y",
+  "G20_hvdatOnly",
+  "G20_Discrepancy"],
+  "pdat": 
+  [],
   "hvdat":
   ["all_diagnoses"]
 }
