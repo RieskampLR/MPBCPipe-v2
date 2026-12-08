@@ -49,7 +49,6 @@ The resulting cohorts were used for downstream polygenic risk score analyses.
 [example3_cat.json](Example3/example3_cat.json)  
 [example3_cond.json](Example3/example3_cond.json)
 
-
 Filters for individuals whose questionnaire-reported Parkinson’s disease status differs from their G20 diagnosis records in hvdat.  
-The output shows discrepancies in either direction and in G20_hvdatOnly direction (patients with G20 in hvdat were classified as controls in qdat).
+The output shows discrepancies in either direction and in G20_hvdatOnly direction (patients with G20 in hvdat that were classified as controls in qdat).
 
