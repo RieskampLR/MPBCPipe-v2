@@ -201,9 +201,15 @@
   "TTO_index",
   "VAS_index",
   "City",
-  "Doctoral_diagnoses_at_inclusion_+-1year",
-  "Doctoral_diagnoses_recorded_till_inclusion_+1year",
-  "Doctoral_diagnoses_received_after_inclusion_year"],
+  "Diagnoses_at_incl_1y",
+  "Diagnoses_till_incl_1y",
+  "Diagnoses_after_incl_1y",
+  "G20_Discrepancy",
+  "G20_hvdatOnly",
+  "G20_qdatOnly",
+  "E11_Discrepancy",
+  "E11_hvdatOnly",
+  "E11_qdatOnly"],
   
   "pdat": 
   ["StudieID",

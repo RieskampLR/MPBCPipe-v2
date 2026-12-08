@@ -4,7 +4,8 @@
   "sex",
   "Age_Inclusion",
   "City",
-  "Diagnoses_till_incl_1y"],
+  "Diagnoses_till_incl_1y",
+  "G20_Discrepancy"],
   "pdat": 
   ["ATC",
   "subnamn"],
