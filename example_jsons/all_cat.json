@@ -209,7 +209,9 @@
   "G20_qdatOnly",
   "E11_Discrepancy",
   "E11_hvdatOnly",
-  "E11_qdatOnly"],
+  "E11_qdatOnly",
+  "Age_at_1st_dia_G20",
+  "Age_at_1st_dia_E11"],
   
   "pdat": 
   ["StudieID",

@@ -1,0 +1,8 @@
+{
+  "qdat": {
+    "G20_hvdatOnly": {"type": "values", "values": [1]},
+    "Age_at_1st_dia_G20": {"type": "range", "values": [60, 80]}
+  },
+  "pdat": {},
+  "hvdat": {}
+}

@@ -1,0 +1,18 @@
+{
+  "qdat":
+   ["Diagnoses_at_incl_1y",
+    "Diagnoses_till_incl_1y",
+    "Diagnoses_after_incl_1y",
+    "G20_Discrepancy",
+    "G20_hvdatOnly",
+    "G20_qdatOnly",
+    "E11_Discrepancy",
+    "E11_hvdatOnly",
+    "E11_qdatOnly",
+    "Age_at_1st_dia_G20",
+    "Age_at_1st_dia_E11"],
+  "pdat":
+   [],
+  "hvdat":
+   ["all_diagnoses"]
+}
