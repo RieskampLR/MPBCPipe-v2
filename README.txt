@@ -285,7 +285,7 @@ Example:
   "values": [5, 10]
 }
 
-For pdat and hvdat categories, numeric filtering with values or range is not supported. Use numeric qdat columns or derived columns instead.
+For pdat and hvdat categories, numeric filters include a patient if any of their entries matches the condition. For a range, the same value must meet both limits.
 
 ### Values conditions
 

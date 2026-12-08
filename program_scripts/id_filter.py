@@ -19,6 +19,12 @@ def match(v, x):
     return re.search(v, str(x)) is not None
 
 
+# Helper function for dealing with numeric lists (from hvdat or pdat)
+def any_number(x, check):       # check is a lambda func returning True/False
+    values = x if isinstance(x, list) else [x]
+    return any(pd.notna(v) and check(v) for v in values) # returns True/False
+
+
 def id_filter(qdat, pdat, hvdat, cond):
     
     ids_by_table = {}
@@ -44,15 +50,17 @@ def id_filter(qdat, pdat, hvdat, cond):
             # ----------------------------range--------------------------------
             if val["type"] == "range":
                 if val["values"][0] == ">=":
-                    data = data[data[col] >= val["values"][1]]
+                    check = lambda v: v >= val["values"][1]
                 elif val["values"][0] == "<=":
-                    data = data[data[col] <= val["values"][1]]
+                    check = lambda v: v <= val["values"][1]
                 elif val["values"][0] == ">":
-                    data = data[data[col] > val ["values"][1]]
+                    check = lambda v: v > val ["values"][1]
                 elif val["values"][0] == "<":
-                    data = data[data[col] < val ["values"][1]]
+                    check = lambda v: v  < val ["values"][1]
                 else:
-                    data = data[data[col].between(*val["values"])]
+                    check = lambda v: val["values"][0] <= v <= val["values"][1]
+                
+                data = data[data[col].apply(lambda x: any_number(x, check))]
                     
             # ----------------------------strings------------------------------
             elif val["type"] == "string":
@@ -80,7 +88,9 @@ def id_filter(qdat, pdat, hvdat, cond):
             
             # ----------------------------exact_numbers------------------------           
             else:
-                data = data[data[col].isin(val["values"])]
+                check = lambda v: v in val["values"]
+                data = data[data[col].apply(lambda x: any_number(x, check))]
+                            
         
         if len(data["StudieID"]) == 0:
             print(f"There are no patients meeting your {table} conditions")
