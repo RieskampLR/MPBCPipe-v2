@@ -25,6 +25,26 @@ def all_diagnoses(hvdat, dia_cols):
 
 
 
+def age_at_1st_diagnosis(qdat, hvdat, cat, cond):
+    requested = set(cat.get("qdat", [])) | set(cond.get("qdat", {}))
+    # G20
+    if "Age_at_1st_dia_G20" in requested:
+        # Visits with G20 diagnosis
+        G20_visits = hvdat[hvdat["all_diagnoses"].apply(lambda row: any(dia.startswith("G20") for dia in row))] # contains hvdat rows where the check returned True
+        # Min age for each ID
+        age_G20 = G20_visits.groupby("StudieID")["ALDER"].min()
+        # Add to qdat
+        qdat["Age_at_1st_dia_G20"] = qdat["StudieID"].map(age_G20)
+    # E11
+    if "Age_at_1st_dia_E11" in requested:
+        E11_visits = hvdat[hvdat["all_diagnoses"].apply(lambda row: any(dia.startswith("E11") for dia in row))]
+        age_E11 = E11_visits.groupby("StudieID")["ALDER"].min()
+        qdat["Age_at_1st_dia_E11"] = qdat["StudieID"].map(age_E11)
+        
+    return qdat
+
+
+
 def conversions(qdat, hvdat, cat, cond):
     requested = set(cat.get("qdat", [])) | set(cond.get("qdat", {}))
     conditions = pd.DataFrame({"StudieID": qdat["StudieID"]})
@@ -125,6 +145,9 @@ def generate_derived_columns(qdat, hvdat, cat, cond, dia_cols):                 
     
         # All diagnoses per visit
         hvdat = all_diagnoses(hvdat, dia_cols)
+        
+        # Age at first diagnosis (G20 & E11)
+        qdat = age_at_1st_diagnosis(qdat, hvdat, cat, cond)
             
         # Conversions
         qdat = conversions(qdat, hvdat, cat, cond)
