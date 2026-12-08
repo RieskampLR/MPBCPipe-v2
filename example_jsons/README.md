@@ -13,24 +13,24 @@ These include all variables from the datasets, plus the additional derived varia
 
 ## Example 1
 
-[example1_cat.json) (Example1/example1_cat.json)
-[example1_cond.json) (Example1/example1_cond.json)
+[example1_cat.json](Example1/example1_cat.json)
+[example1_cond.json](Example1/example1_cond.json)
 
 
 
 ## Example 2
 
-[example2_cat.json) (Example2/example2_cat.json)
-[example2_cond.json) (Example2/example2_cond_alldat.json)
-[example2_cond.json) (Example2/example2_cond_hvdat.json)
-[example2_cond.json) (Example2/example2_cond_pdat.json)
-[example2_cond.json) (Example2/example2_cond_qdat.json)
+[example2_cat.json](Example2/example2_cat.json)
+[example2_cond.json](Example2/example2_cond_alldat.json)
+[example2_cond.json](Example2/example2_cond_hvdat.json)
+[example2_cond.json](Example2/example2_cond_pdat.json)
+[example2_cond.json](Example2/example2_cond_qdat.json)
 
 
 
 ## Example 3
 
-[example3_cat.json) (Example3/example3_cat.json)
-[example3_cond.json) (Example3/example3_cond.json)
+[example3_cat.json](Example3/example3_cat.json)
+[example3_cond.json](Example3/example3_cond.json)
 
 
