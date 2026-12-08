@@ -331,6 +331,8 @@ Filters for all individuals that received their diagnosis at 40 or younger.
 
 Used for text matching, e.g., diagnosis or medication codes.
 Capable of regex matching.
+Patterns match anywhere within an entry, e.g., "Levodopa" also matches longer entries containing that text.  
+Use "^Levodopa$" for an exact match or "^N06A" to match entries starting with N06A.
 
 Basic example:
 {
@@ -359,7 +361,7 @@ Match both - Example: 	["&", "G20", "E11"]
 Filters for all individuals containing G20 AND E11.
 If all entries must match, begin the list with: "&"
 
-Complex combination - Example: ["&", "G20", "E.*", "!E11"]
+Complex combination - Example: ["&", "G20", "^E", "!E11"]
 Filters for all individuals that have G20 AND have any diagnosis starting with E, but NOT E11.
 
 #### Special Conditions:
@@ -381,7 +383,7 @@ Example:
   "pdat": {
     "ATC": {
       "type": "string",
-      "values": ["^C05.*"]
+      "values": ["^C05"]
     }
   },
   "hvdat": {
