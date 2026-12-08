@@ -16,7 +16,16 @@ These include all variables from the datasets, plus the additional derived varia
 [example1_cat.json](Example1/example1_cat.json)  
 [example1_cond.json](Example1/example1_cond.json)
 
-
+Demonstrates a complex cohort filtering case.  
+Filters are applied across all data sources and use a variety of filter options.  
+The example filters for individuals who  
+- are male  
+- were included in Lund  
+- are aged 70 or younger at inclusion  
+- collected levodopa  
+- collected an N06A (antidepressant)  
+- received a G20 diagnosis  
+- and had E11 recorded by the end of the year following inclusion
 
 ## Example 2
 
@@ -26,7 +35,13 @@ These include all variables from the datasets, plus the additional derived varia
 [example2_cond.json](Example2/example2_cond_pdat.json)  
 [example2_cond.json](Example2/example2_cond_qdat.json)
 
-
+Compares four diabetes cohort definitions based on  
+- questionnaire-reported diabetes  
+- an E11 diagnosis in hvdat  
+- collection of diabetes medication in pdat  
+- or agreement across all three sources  
+It demonstrates how different phenotype definitions affect cohort size and composition.  
+The resulting cohorts were used for downstream polygenic risk score analyses.
 
 ## Example 3
 

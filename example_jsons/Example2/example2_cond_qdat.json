@@ -1,5 +1,9 @@
 {
   "qdat": {
 	  "Diabetes": {"type": "values", "values":[1]}
+  },
+  "pdat": {
+  },
+  "hvdat": {
   }
 }
