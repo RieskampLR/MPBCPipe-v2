@@ -5,7 +5,8 @@
   "Age_Inclusion",
   "City",
   "Diagnoses_till_incl_1y",
-  "G20_Discrepancy"],
+  "G20_Discrepancy",
+  "Age_at_1st_dia_G20"],
   "pdat": 
   ["ATC",
   "subnamn"],
