@@ -1,8 +1,8 @@
 {
   "qdat": {
-    "G20_hvdatOnly": {"type": "values", "values": [1]},
-    "Age_at_1st_dia_G20": {"type": "range", "values": [60, 80]},
-	"Diagnoses_till_incl_1y": {"type": "string", "values": ["E11"]},
+    "E11_hvdatOnly": {"type": "values", "values": [1]},
+    "Age_at_1st_dia_G20": {"type": "range", "values": [60, 90]},
+	"Diagnoses_till_incl_1y": {"type": "string", "values": ["G20"]},
 	"G20_Yrs_before_incl":{"type":"range", "values":[0, 10]}
   },
   "pdat": {},
