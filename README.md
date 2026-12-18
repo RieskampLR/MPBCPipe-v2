@@ -423,7 +423,7 @@ For the years between inclusion and last/next diagnosis, the gaps are calculated
 ```0``` indicates inclusion and diagnosis occurred within the same year and their order is unknown.  
 ```NA``` indicates no matching diagnosis was found on that side.  
 
-For the latter three, replace N with a non-negative integer, for example: ```Diagnoses_at_incl_1y```  
+For the latter three listed above, replace N with a non-negative integer, for example: ```Diagnoses_at_incl_1y```  
 qdat inclusion years vary by individual. The program automatically adjusts for this for each individual.  
 The diagnoses listed are based on hdat and vdat, not questionnaire answers.
 

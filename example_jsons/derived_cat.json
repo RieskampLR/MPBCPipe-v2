@@ -10,7 +10,11 @@
     "E11_hvdatOnly",
     "E11_qdatOnly",
     "Age_at_1st_dia_G20",
-    "Age_at_1st_dia_E11"],
+    "Age_at_1st_dia_E11",
+	"G20_Yrs_before_incl",
+	"G20_Yrs_after_incl",
+	"E11_Yrs_before_incl",
+	"E11_Yrs_after_incl"],
   "pdat":
    [],
   "hvdat":
