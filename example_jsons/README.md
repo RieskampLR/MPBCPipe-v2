@@ -27,7 +27,7 @@ The filtering selects individuals with
 - E11 in hvdat but not qdat,  
 - G20 first recorded at ages 60–90  
 - a G20 diagnosis recorded up to inclusion year +1
-- at least one G20 diagnosis within the 10 years before or in the inclusion year
+- and at least one G20 diagnosis within the 10 years before or in the inclusion year
 
 ## Example 1
 
