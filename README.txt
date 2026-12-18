@@ -404,11 +404,19 @@ Presented below: Columns, their content, and under which key to include in the J
 
 ## Diagnosis related
 all_diagnoses				All diagnoses an individual received combined into one column	 hvdat
+G20_Yrs_before_incl			Years between inclusion and the closest G20 diagnosis before	 qdat
+E11_Yrs_before_incl			Same for E11													 qdat
+G20_Yrs_after_incl			Years between inclusion and the closest G20 diagnosis after	 	 qdat
+E11_Yrs_after_incl			Same for E11													 qdat
 Diagnoses_at_incl_Ny		Diagnoses within N years before or after the inclusion year		 qdat
 Diagnoses_till_incl_Ny		Diagnoses recorded up to inclusion year+N inclusive				 qdat
 Diagnoses_after_incl_Ny		Diagnoses recorded after inclusion year+N						 qdat
 
-For the latter three, replace N with a non-negative integer, for example: Diagnoses_at_incl_1y
+For the years between inclusion and last/next diagnosis, the gaps are calculated using whole calendar years as no exact inclusion dates are available.
+0 indicates inclusion and diagnosis occurred within the same year and their order is unknown.
+NA indicates no matching diagnosis was found on that side.
+
+For the latter three listed above, replace N with a non-negative integer, for example: Diagnoses_at_incl_1y
 qdat inclusion years vary by individual. The program automatically adjusts for this for each individual.
 The diagnoses listed are based on hdat and vdat, not questionnaire answers.
 

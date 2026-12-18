@@ -30,14 +30,18 @@ def age_at_1st_diagnosis(qdat, hvdat, cat, cond):
     # G20
     if "Age_at_1st_dia_G20" in requested:
         # Visits with G20 diagnosis
-        G20_visits = hvdat[hvdat["all_diagnoses"].apply(lambda row: any(dia.startswith("G20") for dia in row))] # contains hvdat rows where the check returned True
+        G20_visits = hvdat[hvdat["all_diagnoses"].apply(
+            lambda row: any(dia.startswith("G20") for dia in row)
+            )] # contains hvdat rows where the check returned True
         # Min age for each ID
         age_G20 = G20_visits.groupby("StudieID")["ALDER"].min()
         # Add to qdat
         qdat["Age_at_1st_dia_G20"] = qdat["StudieID"].map(age_G20)
     # E11
     if "Age_at_1st_dia_E11" in requested:
-        E11_visits = hvdat[hvdat["all_diagnoses"].apply(lambda row: any(dia.startswith("E11") for dia in row))]
+        E11_visits = hvdat[hvdat["all_diagnoses"].apply(
+            lambda row: any(dia.startswith("E11") for dia in row)
+            )]
         age_E11 = E11_visits.groupby("StudieID")["ALDER"].min()
         qdat["Age_at_1st_dia_E11"] = qdat["StudieID"].map(age_E11)
         
@@ -51,12 +55,16 @@ def conversions(qdat, hvdat, cat, cond):
     # G20 in qdat True False assignments:
     conditions["G20_qdat"] = qdat["PHENO"] == 1
     # G20 in hvdat True False assignments:
-    G20_hvdat = hvdat.groupby("StudieID")["all_diagnoses"].agg(lambda x: x.explode().str.contains("G20", na=False).any())   
+    G20_hvdat = hvdat.groupby("StudieID")["all_diagnoses"].agg(
+        lambda x: x.explode().str.contains("G20", na=False).any()
+        )   
     conditions["G20_hvdat"] = conditions["StudieID"].map(G20_hvdat).fillna(False).astype(bool)  
     # E11 in qdat True False assignments:
     conditions["E11_qdat"] = qdat["Diabetes"] == 1
     # E11 in hvdat True False assignments:
-    E11_hvdat = hvdat.groupby("StudieID")["all_diagnoses"].agg(lambda x: x.explode().str.contains("E11", na=False).any())   
+    E11_hvdat = hvdat.groupby("StudieID")["all_diagnoses"].agg(
+        lambda x: x.explode().str.contains("E11", na=False).any()
+        )   
     conditions["E11_hvdat"] = conditions["StudieID"].map(E11_hvdat).fillna(False).astype(bool)   
     
     if "G20_Discrepancy" in requested:
@@ -88,6 +96,57 @@ def conversions(qdat, hvdat, cat, cond):
         qdat = qdat.merge(conditions[["StudieID", "E11_qdatOnly"]], on="StudieID", how="left")
         
     return qdat
+
+
+
+def diagnosis_year_gaps(qdat, hvdat, cat, cond):
+    requested = set(cat.get("qdat", [])) | set(cond.get("qdat", {}))
+    
+    # G20
+    if "G20_Yrs_before_incl" in requested or "G20_Yrs_after_incl" in requested:
+        year = qdat.set_index("StudieID")["Inclusion_Year"].astype("Int64")         # assigns inclusion year to StudieID
+        visit_year = hvdat["INDATUMA"].astype("string").str[:4].astype("Int64")     # series containing the years for the visits
+        incl_year = hvdat["StudieID"].map(year)                                     # get incl year for the StudieID via "year"
+        
+        # Visits with G20 diagnosis
+        G20_visits = hvdat[hvdat["all_diagnoses"].apply(                        # contains hvdat rows where the check returned True
+            lambda row: any(dia.startswith("G20") for dia in row)
+            )]
+        G20_visits = G20_visits.assign(year_gap=visit_year - incl_year)         # calculates & adds gap in yrs between visit and incl
+        gaps = G20_visits["year_gap"]                                           # series (keeps row index)
+        ids = G20_visits["StudieID"]
+        
+        if "G20_Yrs_before_incl" in requested:
+            G20_Yrs_before = gaps.where(gaps <= 0).groupby(ids).max().abs()
+            # Add to qdat
+            qdat["G20_Yrs_before_incl"] = qdat["StudieID"].map(G20_Yrs_before)
+        if "G20_Yrs_after_incl" in requested:
+            G20_Yrs_after = gaps.where(gaps >= 0).groupby(ids).min()
+            qdat["G20_Yrs_after_incl"] = qdat["StudieID"].map(G20_Yrs_after)
+    # E11
+    if "E11_Yrs_before_incl" in requested or "E11_Yrs_after_incl" in requested:
+        year = qdat.set_index("StudieID")["Inclusion_Year"].astype("Int64")    
+        visit_year = hvdat["INDATUMA"].astype("string").str[:4].astype("Int64")
+        incl_year = hvdat["StudieID"].map(year)                                
+        
+        # Visits with E11 diagnosis
+        E11_visits = hvdat[hvdat["all_diagnoses"].apply(                       
+            lambda row: any(dia.startswith("E11") for dia in row)
+            )]
+        E11_visits = E11_visits.assign(year_gap=visit_year - incl_year)        
+        gaps = E11_visits["year_gap"]                                          
+        ids = E11_visits["StudieID"]
+        
+        if "E11_Yrs_before_incl" in requested:
+            E11_Yrs_before = gaps.where(gaps <= 0).groupby(ids).max().abs()
+            # Add to qdat
+            qdat["E11_Yrs_before_incl"] = qdat["StudieID"].map(E11_Yrs_before)
+        if "E11_Yrs_after_incl" in requested:
+            E11_Yrs_after = gaps.where(gaps >= 0).groupby(ids).min()
+            qdat["E11_Yrs_after_incl"] = qdat["StudieID"].map(E11_Yrs_after)
+    
+    return qdat
+
 
 
 
@@ -151,6 +210,9 @@ def generate_derived_columns(qdat, hvdat, cat, cond, dia_cols):                 
             
         # Conversions
         qdat = conversions(qdat, hvdat, cat, cond)
+        
+        # Difference between inclusion and last/next diagnosis
+        qdat = diagnosis_year_gaps(qdat, hvdat, cat, cond)
             
         # Diagnoses relative to inclusion
         for col in sorted(qdat_cols):
