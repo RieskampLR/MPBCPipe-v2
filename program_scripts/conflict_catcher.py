@@ -39,9 +39,9 @@ def check_conflicts(args, pdat, hvdat, mdat, prdat, drdat, ddat, cat, cond):
         diagnosis_windows = any(
             re.fullmatch(r"Diagnoses_(after|at|till)_incl_\d+y", col) for col in requested
             )
-        if requested & diagnosis_columns or diagnosis_window:
+        if requested & diagnosis_columns or diagnosis_windows:
             raise SystemExit(
-                "Please provide diagnosis data (-hd or -v) to use diagnosis-derived qdat columns."
+                "Please provide diagnosis data (-hd and/or -v) to use diagnosis-derived qdat columns."
                 )
 
     # pdat requests in cat or cond but not provided
