@@ -5,5 +5,9 @@
   "pdat": 
   [],
   "hvdat":
-  ["all_diagnoses"]
+  ["all_diagnoses"],
+  "mdat": [],
+  "prdat": [],
+  "drdat": [],
+  "ddat": []
 }

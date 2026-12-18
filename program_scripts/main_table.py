@@ -11,13 +11,21 @@ import pandas as pd
 import numpy as np
 
 
-def generate_main_table(qdat, pdat, hvdat, cat, passed_ids, sortby):
+def generate_main_table(qdat, pdat, hvdat, mdat, prdat, drdat, ddat, cat, passed_ids, sortby):
     
     # Filter for cats
     # collect info for the cats for filtered IDs from each table
     
     filtered_tables = {}
-    for table, data in (("qdat", qdat), ("pdat", pdat), ("hvdat", hvdat)):
+    for table, data in (
+            ("qdat", qdat),
+            ("pdat", pdat),
+            ("hvdat", hvdat),
+            ("mdat", mdat),
+            ("prdat", prdat),
+            ("drdat", drdat),
+            ("ddat", ddat),
+            ):
         if data is None:
             continue
         selected_cats = ["StudieID"] + [c for c in cat[table] if c != "StudieID"] # cat cols
@@ -30,10 +38,14 @@ def generate_main_table(qdat, pdat, hvdat, cat, passed_ids, sortby):
     pdat_agg = filtered_tables["pdat"].groupby("StudieID", as_index=False).agg(list) if "pdat" in filtered_tables else None
     hvdat_agg = filtered_tables["hvdat"].groupby("StudieID", as_index=False).agg(list) if "hvdat" in filtered_tables else None
     qdat_agg = filtered_tables["qdat"].groupby("StudieID", as_index=False).agg(list) if "qdat" in filtered_tables else None
+    mdat_agg = filtered_tables["mdat"].groupby("StudieID", as_index=False).agg(list) if "mdat" in filtered_tables else None
+    prdat_agg = filtered_tables["prdat"].groupby("StudieID", as_index=False).agg(list) if "prdat" in filtered_tables else None
+    drdat_agg = filtered_tables["drdat"].groupby("StudieID", as_index=False).agg(list) if "drdat" in filtered_tables else None
+    ddat_agg = filtered_tables["ddat"].groupby("StudieID", as_index=False).agg(list) if "ddat" in filtered_tables else None
 
      
     main_table = None
-    for df in [pdat_agg, hvdat_agg, qdat_agg]:
+    for df in [pdat_agg, hvdat_agg, qdat_agg, mdat_agg, prdat_agg, drdat_agg, ddat_agg]:
         if df is not None:
             main_table = df if main_table is None else main_table.merge(df, on="StudieID", how="outer")
 

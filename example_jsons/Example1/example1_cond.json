@@ -11,5 +11,9 @@
   },
   "hvdat": {
 	  	  "all_diagnoses": {"type": "string", "values": ["G20"]}
-  }
+  },
+  "mdat": {},
+  "prdat": {},
+  "drdat": {},
+  "ddat": {}
 }

@@ -5,5 +5,9 @@
   },
   "hvdat": {
 	  "all_diagnoses": {"type": "string", "values":["E11"]}
-  }
+  },
+  "mdat": {},
+  "prdat": {},
+  "drdat": {},
+  "ddat": {}
 }

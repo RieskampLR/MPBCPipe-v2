@@ -6,5 +6,9 @@
 	"G20_Yrs_before_incl":{"type":"range", "values":[0, 10]}
   },
   "pdat": {},
-  "hvdat": {}
+  "hvdat": {},
+  "mdat": {},
+  "prdat": {},
+  "drdat": {},
+  "ddat": {}
 }

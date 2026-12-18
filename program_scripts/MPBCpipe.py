@@ -16,6 +16,7 @@ Input:
 Output: 
 
 Usage: python MPBCpipe.py -q qdat.csv -p pdat.csv -hd hdat.csv -v vdat.csv -cat cats.json -cond conds.json
+With additional datasets: python MPBCpipe.py -q qdat.csv -p pdat.csv -hd hdat.csv -v vdat.csv -m mdat.csv -pr prdat.csv -dr drdat.csv -d ddat.txt -cat cats.json -cond conds.json
 
 Version: 2.00
 Date: 2026-10-12
@@ -47,12 +48,12 @@ sortby, pt_time_filter = setup_flags(args)                                      
 ## csv to tsv, standardise formats, column names and IDs
 ## merge hdat and vdat into hvdat
 
-qdat, pdat, hdat, vdat, hvdat, cat, cond, dia_cols = load_data(args)            # returns data as pd frames (or None if not present)
+qdat, pdat, hdat, vdat, hvdat, mdat, prdat, drdat, ddat, cat, cond, dia_cols = load_data(args)    # returns data as pd frames (or None if not present)
 
                                                                                 # jsons as dictionaries
 # 3. Data conflict catches
 
-check_conflicts(args, pdat, hvdat, cat, cond)
+check_conflicts(args, pdat, hvdat, mdat, prdat, drdat, ddat, cat, cond)
 
 
 # 4. Derived columns
@@ -64,7 +65,7 @@ qdat, hvdat = generate_derived_columns(qdat, hvdat, cat, cond, dia_cols)        
 # 5. Filtering
 ## Find IDs matching all conditions, including derived-column filters
 
-passed_ids = id_filter(qdat, pdat, hvdat, cond)
+passed_ids = id_filter(qdat, pdat, hvdat, mdat, prdat, drdat, ddat, cond)
 
 if not passed_ids:
     print("There are no patients meeting all your conditions.")
@@ -73,7 +74,7 @@ if not passed_ids:
 
 # 6. Table generators
 ## Main
-main_table = generate_main_table(qdat, pdat, hvdat, cat, passed_ids, sortby)
+main_table = generate_main_table(qdat, pdat, hvdat, mdat, prdat, drdat, ddat, cat, passed_ids, sortby)
 
 ## Diagnosis
 if args.diagnosis is not None:

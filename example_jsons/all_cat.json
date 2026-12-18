@@ -284,5 +284,9 @@
   "DIA28",
   "DIA29",
   "DIA30",
-  "all_diagnoses"]
+  "all_diagnoses"],
+  "mdat": [],
+  "prdat": [],
+  "drdat": [],
+  "ddat": []
 }

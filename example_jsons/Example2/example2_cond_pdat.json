@@ -5,5 +5,9 @@
   "subnamn": {"type": "string", "values": ["Metformin", "Empagliflozin", "Dapagliflozin", "Kanagliflozin", "Ertugliflozin", "Liraglutid", "Semaglutid", "Dulaglutid", "Lixisenatid", "Sitagliptin", "Vildagliptin", "Saxagliptin", "Linagliptin", "Pioglitazon", "Glimepirid", "Repaglinid", "Insulin"]}
   },
   "hvdat": {
-  }
+  },
+  "mdat": {},
+  "prdat": {},
+  "drdat": {},
+  "ddat": {}
 }

@@ -25,17 +25,25 @@ def any_number(x, check):       # check is a lambda func returning True/False
     return any(pd.notna(v) and check(v) for v in values) # returns True/False
 
 
-def id_filter(qdat, pdat, hvdat, cond):
+def id_filter(qdat, pdat, hvdat, mdat, prdat, drdat, ddat, cond):
     
     ids_by_table = {}
-    
-    for table, data in (("qdat", qdat), ("pdat", pdat), ("hvdat", hvdat)):
+      
+    for table, data in (
+            ("qdat", qdat),
+            ("pdat", pdat),
+            ("hvdat", hvdat),
+            ("mdat", mdat),
+            ("prdat", prdat),
+            ("drdat", drdat),
+            ("ddat", ddat),
+            ):
         
         filters = cond[table] # calling filters for the current table from cond
         if not filters:
             continue # stops here and moves to the next table, data
             
-        if table in ["pdat", "hvdat"]:
+        if table in ["pdat", "hvdat", "mdat", "prdat", "drdat", "ddat"]:
             # aggregate IDs appearing in multiple rows
             data = data.groupby("StudieID").agg(list).reset_index()
         
@@ -74,8 +82,8 @@ def id_filter(qdat, pdat, hvdat, cond):
                 if len(data["StudieID"]) == 0:
                     break
                 
-                if val["values"] == ["any"]:
-                    data = data[data[col].apply(any)] # For any entry/diagnosis
+                if val["values"] == ["any"]:                                    # For any entry/diagnosis
+                    data = data[data[col].apply(lambda x: match(r".+", x))]     # match deals with coming across NAs
                     
                 elif "&" in val["values"]:
                     stripped_vals = [v for v in val["values"] if v not in ["&"] and not v.startswith("!")] # remove & and !-vals

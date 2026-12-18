@@ -24,6 +24,9 @@ def preprocess_table(table, remove_index=False):
 def load_data(args):
     # Read original CSV files
     qdat = pd.read_csv(args.qdat) if args.qdat else None
+    mdat = pd.read_csv(args.mdat) if args.mdat else None
+    drdat = pd.read_csv(args.drdat) if args.drdat else None
+    prdat = pd.read_csv(args.prdat) if args.prdat else None   # for excel file change to: prdat = pd.read_excel(args.prdat) if args.prdat else None
 
     # Read original TXT files
     pdat = pd.read_csv(
@@ -38,6 +41,10 @@ def load_data(args):
         args.vdat, sep="\t", encoding="cp1252", low_memory=False
     ) if args.vdat else None
     
+    ddat = pd.read_csv(
+        args.ddat, sep="\t", encoding="cp1252"
+    ) if args.ddat else None
+    
 
     # Read JSON files
     with open(args.categories, encoding="utf-8") as json_file:
@@ -51,9 +58,15 @@ def load_data(args):
     pdat = preprocess_table(pdat)
     hdat = preprocess_table(hdat)
     vdat = preprocess_table(vdat)
+    mdat = preprocess_table(mdat)
+    prdat = preprocess_table(prdat)
+    drdat = preprocess_table(drdat)
+    ddat = preprocess_table(ddat)
 
     if qdat is not None:
-        qdat = qdat.rename(columns={"Id": "StudieID"})                          # rename qdat ID col
+        qdat = qdat.rename(columns={"Id": "StudieID"})                          # rename ID cols to match across tables
+    if mdat is not None:
+        mdat = mdat.rename(columns={"Id": "StudieID"})
 
     # Combine diagnosis tables
     if hdat is not None or vdat is not None:
@@ -74,5 +87,5 @@ def load_data(args):
         hvdat[dia_cols] = hvdat[dia_cols].astype("string")                      # All dia entries to strings (entry formats vary)
         
 
-    return qdat, pdat, hdat, vdat, hvdat, cat, cond, dia_cols
+    return qdat, pdat, hdat, vdat, hvdat, mdat, prdat, drdat, ddat, cat, cond, dia_cols
 
