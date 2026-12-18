@@ -72,7 +72,10 @@ def generate_pharma_table(qdat, pdat, passed_ids, cond, filtered, incl_filter):
     pharma_summary = pharma_summary.fillna('')
     
     # Filter option for displayed subnamn entries
-    if filtered == True:
+    if (filtered
+        and cond["pdat"].get("subnamn", {}).get("values") != ["any"]
+        and cond["pdat"].get("ATC", {}).get("values") != ["any"]
+        ):
         # in case only !-meds were stated:
         if (not cond["pdat"].get("subnamn", {}).get("values")
             and not cond["pdat"].get("ATC", {}).get("values")
@@ -88,6 +91,10 @@ def generate_pharma_table(qdat, pdat, passed_ids, cond, filtered, incl_filter):
                     "|".join(cond["pdat"]["ATC"]["values"]), regex=True, na=False
                 ) if cond["pdat"].get("ATC", {}).get("values") else False)
             ]
+    
+    if pharma_summary.empty:
+        print("No patients have pickups matching the -pt/-ptf filters. Change or remove.")
+        exit()
             
     if incl_filter is not None:
         # Add incl year col
